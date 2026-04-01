@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Auto Center | Links Oficina Mecânica Petrolina</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #ff6a2a; /* Laranja JS Auto Center */
+        --primary-dark: #e85d22;
+        --dark-bg: #0f0f0e;
+        --card-bg: #1a1a17;
+        --white: #ffffff;
+        --muted: #a1b6c7;
+        --accent: #f8bc1f; /* Amarelo Destaque */
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #1a1a17 0%, #000000 100%);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+
+      /* Estilo da Logo com Imagem */
+      .logo-wrapper {
+        position: relative;
+        width: 120px; /* Aumentei um pouco para destacar a imagem */
+        height: 120px;
+        margin: 0 auto 20px;
+      }
+
+      .logo-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 24px; /* Cantos arredondados modernos */
+        background: var(--card-bg);
+        border: 2px solid var(--primary); /* Borda na cor da marca */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden; /* Garante que a imagem não saia da borda */
+        box-shadow: 0 10px 25px rgba(255, 106, 42, 0.25);
+      }
+
+      .logo-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Faz a imagem preencher o quadrado sem distorcer */
+      }
+
+      h1 {
+        font-family: "Poppins", sans-serif;
+        font-size: 24px;
+        letter-spacing: -0.5px;
+        margin-bottom: 8px;
+      }
+
+      .bio {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 25px;
+      }
+
+      /* Botões com Efeito Vidro */
+      .links-container {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 16px;
+        border-radius: 16px;
+        text-decoration: none;
+        color: var(--white);
+        font-weight: 600;
+        font-size: 15px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: rgba(255, 255, 255, 0.05); /* Efeito Vidro */
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+      }
+
+      .btn i {
+        font-size: 18px;
+        width: 20px;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--primary);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        border: none;
+        box-shadow: 0 4px 15px rgba(255, 106, 42, 0.3);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        border-color: transparent;
+      }
+
+      /* Destaque Emergência com Animação */
+      .btn-emergency {
+        background: linear-gradient(90deg, #d32f2f, #f44336);
+        border: none;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(211, 47, 47, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(211, 47, 47, 0);
+        }
+      }
+
+      .location-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(248, 188, 31, 0.1);
+        color: var(--accent);
+        padding: 6px 14px;
+        border-radius: 100px;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 20px;
+        border: 1px solid rgba(248, 188, 31, 0.2);
+      }
+
+      .footer {
+        margin-top: 30px;
+        font-size: 12px;
+        color: var(--muted);
+        opacity: 0.8;
+      }
+
+      .social-icons {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .social-icons a {
+        color: var(--muted);
+        font-size: 20px;
+        transition: 0.3s;
+      }
+
+      .social-icons a:hover {
+        color: var(--primary);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="logo-wrapper">
+        <div class="logo-img">
+          <img src="logo.jpeg" alt="JS Auto Center Logo" />
+        </div>
+      </div>
+
+      <h1>JS Auto Center</h1>
+
+      <div class="location-badge">
+        <i class="fa-solid fa-location-dot"></i> Petrolina - Jatobá
+      </div>
+
+      <p class="bio">
+        Especialistas em mecânica geral, suspensão e freios. <br />
+        O cuidado que seu carro merece.
+      </p>
+
+      <div class="links-container">
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/558799598794?text=Olá!%20Quero%20agendar%20um%20serviço%20na%20JS%20Auto"
+          target="_blank"
+        >
+          <i class="fa-brands fa-whatsapp"></i> Agendar pelo WhatsApp
+        </a>
+
+        <a
+          class="btn"
+          href="https://wa.me/558799598794?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20meu%20carro"
+          target="_blank"
+        >
+          <i class="fa-solid fa-calculator"></i> Orçamento Rápido
+        </a>
+
+        <a
+          class="btn"
+          href="https://site-js-auto-center.vercel.app/#servicos"
+          target="_blank"
+        >
+          <i class="fa-solid fa-gears"></i> Nossos Serviços
+        </a>
+
+        <a
+          class="btn"
+          href="https://www.google.com/maps/search/?api=1&query=Av.+Bar%C3%A3o+de+Contendas,+101-A,+Jatob%C3%A1,+Petrolina"
+          target="_blank"
+        >
+          <i class="fa-solid fa-map-location-dot"></i> Como Chegar (GPS)
+        </a>
+
+        <a
+          class="btn btn-emergency"
+          href="https://wa.me/558799598794?text=🚨%20[URGENTE]%20Meu%20carro%20parou%20e%20preciso%20de%20ajuda!"
+          target="_blank"
+        >
+          <i class="fa-solid fa-truck-medical"></i> Atendimento Urgente
+        </a>
+      </div>
+
+      <div class="social-icons">
+        <a
+          href="https://www.instagram.com/jsautojs/"
+          target="_blank"
+          title="Instagram"
+          ><i class="fa-brands fa-instagram"></i
+        ></a>
+        <a href="https://site-js-auto-center.vercel.app/" target="_blank" title="Nosso Site"
+          ><i class="fa-solid fa-globe"></i
+        ></a>
+      </div>
+
+      <div class="footer">
+        <i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h | Sáb: 08h às
+        12h<br />
+        © 2026 JS Auto Center - Petrolina/PE
+      </div>
+    </div>
+  </body>
+</html>
